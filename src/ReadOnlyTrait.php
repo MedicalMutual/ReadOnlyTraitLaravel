@@ -58,7 +58,7 @@ trait ReadOnlyTrait
      * @throws ReadOnlyException
      * @deprecated Method not allowed on read-only model
      */
-    public function update(array $attributes = [], array $options = [])
+    public function update(array $attributes = [], array $options = []): int|bool
     {
         if (static::isActive()) {
             throw new ReadOnlyException(__FUNCTION__, get_called_class());
